@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.adsignal/adsignal",
+  "title": "AdSignal MCP Server",
+  "description": "Find ad-active businesses, teardown Meta/Google/TikTok funnels, and verify decision-makers.",
+  "version": "1.0.0",
+  "websiteUrl": "https://adsignal.dev",
+  "repository": {
+    "url": "https://github.com/anthonymorey/adsignal-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://adsignal.dev/mcp"
+    }
+  ]
+}

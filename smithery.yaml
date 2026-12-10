@@ -1,0 +1,16 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apiKey
+    properties:
+      apiKey:
+        type: string
+        description: "Your AdSignal MCP Server Bearer API key (as_live_...) from https://adsignal.dev"
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["index.mjs"],
+      env: { ADSIGNAL_API_KEY: config.apiKey }
+    })

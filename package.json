@@ -1,0 +1,24 @@
+{
+  "name": "@adsignal/mcp",
+  "version": "1.0.0",
+  "description": "Find ad-active businesses, teardown Meta/Google/TikTok funnels, and verify decision-makers.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://adsignal.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anthonymorey/adsignal-mcp.git"
+  },
+  "bin": {
+    "adsignal-mcp": "./index.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "adsignal"
+  ]
+}
