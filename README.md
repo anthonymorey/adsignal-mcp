@@ -1,12 +1,22 @@
 # AdSignal MCP Server (`https://adsignal.dev`)
 
+[![anthonymorey/adsignal-mcp MCP server](https://glama.ai/mcp/servers/anthonymorey/adsignal-mcp/badges/score.svg)](https://glama.ai/mcp/servers/anthonymorey/adsignal-mcp)
+
 Find ad-active businesses, teardown Meta/Google/TikTok funnels, and verify decision-makers.
 
 - **Website & Live Sandbox:** https://adsignal.dev
 - **Streamable HTTP MCP Endpoint:** `https://adsignal.dev/mcp`
+- **Official MCP Registry ID:** `dev.adsignal/adsignal`
 - **Agent Docs (`llms.txt`):** https://adsignal.dev/llms.txt
 - **Agent Skill (`SKILL.md`):** https://adsignal.dev/SKILL.md
 - **OpenAPI 3.1 Spec:** https://adsignal.dev/openapi.json
+
+## Glama MCP Server Listing & Online Inspector
+
+View **[AdSignal MCP Server on Glama](https://glama.ai/mcp/servers/anthonymorey/adsignal-mcp)** to:
+
+- browse the server's tool definitions, schemas, and quality score
+- test the server online before installing using the [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Connect in 10 Seconds (Streamable HTTP MCP)
 
