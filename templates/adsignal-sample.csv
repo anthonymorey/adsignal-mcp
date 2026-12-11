@@ -1,0 +1,6 @@
+business_name,domain,city,active_meta_ads,longest_ad_days,conversion_leak,owner_name,verified_email,email_status
+Northstar MedSpa,northstarmedspa-example.com,Dallas TX,14,128,No online booking widget,Dr. Rachel Chen,rachel@northstarmedspa-example.com,deliverable
+Lone Star Aesthetics,lonestaraesthetics-example.com,Austin TX,9,94,Slow mobile landing page (5.4s),Marcus Hale,marcus@lonestaraesthetics-example.com,deliverable
+Uptown Laser Clinic,uptownlaser-example.com,Houston TX,19,211,Broken Meta Pixel checkout event,Elena Park,elena@uptownlaser-example.com,deliverable
+Apex Roofing Co,apexroofing-example.com,Phoenix AZ,7,82,No quote form above the fold,David Brooks,david@apexroofing-example.com,deliverable
+Summit HVAC & Plumbing,summithvac-example.com,Denver CO,11,146,Voicemail-only after 5pm,Sarah Jenkins,sarah@summithvac-example.com,deliverable

@@ -1,0 +1,136 @@
+{
+  "name": "AdSignal \u2014 Daily Ad-Active Lead & Verified Owner Email Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://adsignal.dev/v1/tools/discover_ad_active_businesses",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_ADSIGNAL_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"category\":\"medspa\",\"location\":\"Dallas, TX\",\"country\":\"US\",\"limit\":10}"
+      },
+      "id": "discover-leads",
+      "name": "1. Find Ad-Active Businesses (10 cr)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "result.businesses"
+      },
+      "id": "split-items",
+      "name": "2. Split Businesses",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://adsignal.dev/v1/tools/enrich_verified_decision_maker",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_ADSIGNAL_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"domain\":\"={{ $json.domain }}\",\"company_name\":\"={{ $json.name }}\",\"place_id\":\"={{ $json.place_id }}\"}"
+      },
+      "id": "verify-email",
+      "name": "3. Verified Owner Email (5 cr, 0 on miss)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        980,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "1. Find Ad-Active Businesses (10 cr)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Find Ad-Active Businesses (10 cr)": {
+      "main": [
+        [
+          {
+            "node": "2. Split Businesses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Split Businesses": {
+      "main": [
+        [
+          {
+            "node": "3. Verified Owner Email (5 cr, 0 on miss)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -55,3 +55,10 @@ Mint a free 50-credit developer trial key (or fund prepaid USD credits with no m
 ## License
 
 MIT
+
+
+## Ready-to-Import n8n Workflow & Partner Program
+
+- **n8n Workflow JSON:** [`templates/adsignal-workflow.n8n.json`](templates/adsignal-workflow.n8n.json) (also at https://adsignal.dev/templates)
+- **Sample Output CSV:** [`templates/adsignal-sample.csv`](templates/adsignal-sample.csv)
+- **30% Recurring Partner Program:** Agencies, creators & community owners earn 30% recurring on every credit pack at https://adsignal.dev/partners
